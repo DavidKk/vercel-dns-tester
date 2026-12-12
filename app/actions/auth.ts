@@ -1,6 +1,6 @@
 'use server'
 
-import { serialize } from 'cookie'
+import { stringifySetCookie } from 'cookie'
 
 import { verify2fa } from '@/services/2fa'
 import { AUTH_TOKEN_NAME } from '@/services/auth/constants'
@@ -34,7 +34,7 @@ export async function login(username: string, password: string, token: string, r
 
   const expiresIn = getLoginJwtExpiresIn(rememberMe)
   const authToken = await generateToken({ authenticated: true, username, provider: 'local' }, expiresIn)
-  const cookie = serialize(AUTH_TOKEN_NAME, authToken, {
+  const cookie = stringifySetCookie(AUTH_TOKEN_NAME, authToken, {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
     maxAge: jwtExpiresInToMaxAgeSeconds(expiresIn),
