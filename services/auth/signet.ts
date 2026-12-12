@@ -1,4 +1,4 @@
-import { serialize } from 'cookie'
+import { stringifySetCookie } from 'cookie'
 import type { NextRequest } from 'next/server'
 
 import { generateToken, jwtExpiresInToMaxAgeSeconds } from '@/utils/jwt'
@@ -80,7 +80,7 @@ export function decodeSignetStatePayload(value: string | undefined): SignetState
  * @returns Set-Cookie header value
  */
 export function createSignetStateCookie(payload: SignetStatePayload): string {
-  return serialize(SIGNET_AUTH_STATE_COOKIE_NAME, encodeSignetStatePayload(payload), {
+  return stringifySetCookie(SIGNET_AUTH_STATE_COOKIE_NAME, encodeSignetStatePayload(payload), {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
     maxAge: SIGNET_STATE_MAX_AGE_SECONDS,
@@ -94,7 +94,7 @@ export function createSignetStateCookie(payload: SignetStatePayload): string {
  * @returns Set-Cookie header value
  */
 export function clearSignetStateCookie(): string {
-  return serialize(SIGNET_AUTH_STATE_COOKIE_NAME, '', {
+  return stringifySetCookie(SIGNET_AUTH_STATE_COOKIE_NAME, '', {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
     maxAge: 0,
@@ -171,7 +171,7 @@ export async function createSignetAuthCookie(data: SignetVerifyData): Promise<st
     SIGNET_AUTH_MAX_AGE
   )
 
-  return serialize(AUTH_TOKEN_NAME, authToken, {
+  return stringifySetCookie(AUTH_TOKEN_NAME, authToken, {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
     maxAge: jwtExpiresInToMaxAgeSeconds(SIGNET_AUTH_MAX_AGE),
