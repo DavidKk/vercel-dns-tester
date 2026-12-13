@@ -27,7 +27,9 @@ export const DELETE = api(async () => {
   const headers = new Headers()
   headers.append(
     'Set-Cookie',
-    stringifySetCookie(AUTH_TOKEN_NAME, '', {
+    stringifySetCookie({
+      name: AUTH_TOKEN_NAME,
+      value: '',
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
       maxAge: 0,

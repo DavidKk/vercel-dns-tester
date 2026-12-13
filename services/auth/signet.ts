@@ -80,7 +80,9 @@ export function decodeSignetStatePayload(value: string | undefined): SignetState
  * @returns Set-Cookie header value
  */
 export function createSignetStateCookie(payload: SignetStatePayload): string {
-  return stringifySetCookie(SIGNET_AUTH_STATE_COOKIE_NAME, encodeSignetStatePayload(payload), {
+  return stringifySetCookie({
+    name: SIGNET_AUTH_STATE_COOKIE_NAME,
+    value: encodeSignetStatePayload(payload),
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
     maxAge: SIGNET_STATE_MAX_AGE_SECONDS,
@@ -94,7 +96,9 @@ export function createSignetStateCookie(payload: SignetStatePayload): string {
  * @returns Set-Cookie header value
  */
 export function clearSignetStateCookie(): string {
-  return stringifySetCookie(SIGNET_AUTH_STATE_COOKIE_NAME, '', {
+  return stringifySetCookie({
+    name: SIGNET_AUTH_STATE_COOKIE_NAME,
+    value: '',
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
     maxAge: 0,
@@ -171,7 +175,9 @@ export async function createSignetAuthCookie(data: SignetVerifyData): Promise<st
     SIGNET_AUTH_MAX_AGE
   )
 
-  return stringifySetCookie(AUTH_TOKEN_NAME, authToken, {
+  return stringifySetCookie({
+    name: AUTH_TOKEN_NAME,
+    value: authToken,
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
     maxAge: jwtExpiresInToMaxAgeSeconds(SIGNET_AUTH_MAX_AGE),
