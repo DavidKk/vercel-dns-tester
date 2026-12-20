@@ -31,7 +31,7 @@
     "@codemirror/state": "^6.7.6",
     "@codemirror/view": "^6.44.3",
     "@vercel/analytics": "^2.0.1",
-    "@vercel/speed-insights": "^1.2.0",
+    "@vercel/speed-insights": "^2.1.1",
     "ahooks": "^3.11.0",
     "classnames": "^2.5.1",
     "codemirror": "^6.0.1",
